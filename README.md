@@ -1,6 +1,6 @@
 # Mahendra Nath
 
-Backend engineer at Info Edge (Naukri.com) in Noida, working on checkout and payment systems in Java and Spring Boot. Outside work I build systems projects: change data capture, IPv4 routing tables, rate limiting.
+Backend engineer at Info Edge (Naukri.com) in Noida, working on a multi-tenant data platform built on Node.js, Elasticsearch and Kafka, and on payment systems. Outside work I build systems projects: change data capture, IPv4 routing tables, rate limiting.
 
 B.Tech ECE, NIT Patna (CGPA 8.65) · **Codeforces Expert** (max 1701) · **LeetCode** max 2296 · **CodeChef 5★** (max 2022) · IICPC Codefest 2025: rank 212 of 18,000+
 
@@ -10,6 +10,8 @@ B.Tech ECE, NIT Patna (CGPA 8.65) · **Codeforces Expert** (max 1701) · **LeetC
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
 ![C++](https://img.shields.io/badge/C++20-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
 ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white)
@@ -18,11 +20,14 @@ B.Tech ECE, NIT Patna (CGPA 8.65) · **Codeforces Expert** (max 1701) · **LeetC
 
 ## Experience
 
-**Software Engineer, Info Edge India** · Jan 2026 – present
+**Software Engineer, Info Edge (Naukri.com)** · Jan 2026 – present
 
-- **Idempotent checkout:** added a Redis-based idempotency lock, so duplicate requests during traffic bursts no longer turn into duplicate payments.
-- **Transactional outbox:** moved payment processing to an asynchronous pipeline, so checkout no longer fails when a downstream service is down. RabbitMQ dead-letter exchanges handle retries for PayU transactions.
-- **CRM automation:** automated cheque-payment validation in the internal CRM. It replaced a manual approval chain run over email.
+- **Live Sheet platform:** scaled a multi-tenant platform (Node.js, MySQL, Elasticsearch, Kafka) to 300+ teams and 880+ monthly active users. It now handles **1.3M actions a month**, 3.4x more than at launch.
+- **P99 latency 2s → 400ms:** on a 115M-document Elasticsearch index, swapped a terms filter that grew with team size (up to 452K IDs) for a stamped date-range query. That unblocked the largest tenants (3.5M leads, 398K downloads).
+- **Hybrid read path:** removed a per-request MySQL fetch of 400K+ IDs. Sorting, filtering and facets now run in Elasticsearch, and only fields that must be fresh are read from MySQL.
+- **Eventually consistent writes:** updates flow from Kafka into idempotent Elasticsearch `updateByQuery` calls, with retries on version conflicts. A 5-minute read-your-writes overlay hides the delay from users. I also backfilled **4.5M+ documents with zero downtime**.
+- **MCP server for AI agents:** built a FastMCP server that lets AI agents SSH into Linux hosts and run read-only diagnostics, such as memory use, active processes and running workloads.
+- **Payment pipeline:** made payment processing event-driven using the transactional outbox pattern, with RabbitMQ and dead-letter queues for retries.
 
 ## Projects
 
